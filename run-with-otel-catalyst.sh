@@ -21,7 +21,7 @@ fi
 OTEL_ENDPOINT="https://ingress.eu-west-1.aws.dash0.com"
 
 # Run with auto-instrumentation
-diagrid dev run --project spring-boot --app-id workflows --app-port 8080 -- mvn spring-boot:run \
+diagrid dev run --project spring-boot --app-id workflows --app-port 8080 -- ./mvnw spring-boot:run \
   -Dspring-boot.run.jvmArguments="\
     -javaagent:$(pwd)/${OTEL_AGENT_JAR} \
     -Dotel.service.name=workflows \

@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      dapr:
+        patterns:
+          - "io.dapr*"
+      spring-boot:
+        patterns:
+          - "org.springframework.boot*"
+      quarkus:
+        patterns:
+          - "io.quarkus*"
+          - "io.quarkiverse*"
+    # Keep the Dapr SDK in step with the daprd image the tests pin (DAPR_IMAGE_TAG, default 1.19.2).
+    # The OpenTelemetry Logback appender (io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0)
+    # must stay on the release that matches the OpenTelemetry API version Spring Boot manages
+    # (2.34.0-alpha pairs with API 1.68.0). Bump it by hand with Spring Boot.
+    ignore:
+      - dependency-name: "io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
