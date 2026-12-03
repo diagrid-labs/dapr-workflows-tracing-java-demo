@@ -1,6 +1,5 @@
 package io.diagrid.workflows;
 
-import io.dapr.spring.boot4.autoconfigure.client.DaprClientSB4AutoConfiguration;
 import io.dapr.springboot.DaprAutoConfiguration;
 import io.dapr.testcontainers.DaprContainer;
 import io.dapr.testcontainers.wait.strategy.DaprWait;
