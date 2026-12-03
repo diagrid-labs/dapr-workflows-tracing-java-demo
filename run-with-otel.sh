@@ -21,7 +21,7 @@ fi
 OTEL_ENDPOINT="https://ingress.eu-west-1.aws.dash0.com"
 
 # Run with auto-instrumentation
-mvn spring-boot:test-run \
+./mvnw spring-boot:test-run \
   -Dspring-boot.run.jvmArguments="\
     -javaagent:$(pwd)/${OTEL_AGENT_JAR} \
     -Dotel.service.name=workflows \
