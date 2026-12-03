@@ -74,7 +74,7 @@ It opens your browser at `http://localhost:9090`. If another process already use
 
 ## Project structure
 
-- `pom.xml` — Spring Boot 4.2.0 + `dapr-spring-boot-starter` 1.19.1 with the Spring Boot OpenTelemetry starter and the OTel Logback appender.
+- `pom.xml`: Spring Boot 4.2.0 with `dapr-spring-boot-starter` 1.19.1 with the Spring Boot OpenTelemetry starter and the OTel Logback appender.
 - `src/main/java/...` — workflow, activity, and controller sources.
 - `src/main/resources/application.properties`, `logback-spring.xml` — Spring and logging configuration.
 - `run-with-otel.sh` — runs locally via `./mvnw spring-boot:test-run` with the OpenTelemetry Java agent (v2.14.0) attached.
